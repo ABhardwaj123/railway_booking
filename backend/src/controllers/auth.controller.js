@@ -34,11 +34,13 @@ const registerUser = async(req , res) => {
 
     }catch(err){
         
+        //error thrown by Postgres for violation of unique constraint
         if(err.code === "23505"){
             return res.status(409).json({
                 message: "Email already registered"
             })
         }
+
         console.log(err)
         return res.status(500).json({
             message: "Internal server error"
@@ -70,6 +72,9 @@ const loginUser = async(req , res) => {
                 message: "Invalid credentials"
             });
         }
+
+        //result is an object
+        //result.rows gives us all the returned rows
 
         const user = result.rows[0];
 

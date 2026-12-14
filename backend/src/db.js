@@ -1,4 +1,5 @@
 import dotenv from "dotenv"
+//Pool is the class
 import { Pool } from "pg"
 
 dotenv.config()

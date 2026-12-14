@@ -1,5 +1,6 @@
 DROP TABLE IF EXISTS users , trains , runs, bookings CASCADE;
 
+-- GENERATED ALWAYS AS IDENTITY automatically generates an id for each row
 CREATE TABLE users(
     id INT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
     name VARCHAR NOT NULL,
@@ -25,7 +26,7 @@ CREATE TABLE runs(
     UNIQUE (train_id , run_date)
 );
 
-
+-- TZ in TIMESTAMPTZ stores date and time with timezone awareness
 CREATE TABLE bookings(
     id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     user_id INT NOT NULL REFERENCES users(id),
@@ -34,7 +35,7 @@ CREATE TABLE bookings(
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-
+-- <> is not equal to
 CREATE UNIQUE INDEX one_active_booking_per_user_run
 ON bookings(user_id , run_id)
 WHERE status <> 'CANCELLED';

@@ -29,7 +29,7 @@ const searchTrain = async (req , res) => {
         //::int is used to type-cast result of COUNT(*) which returns BIGINT(64-bit int) to normal 32bit int
         const result = await pool.query(
             `SELECT r.id as run_id , t.train_number , t.name , t.source_station , t.destination_station ,
-                r.run_date::text AS run_date , r.total_seats , r.total_seats - (SELECT COUNT(*) from bookings b where b.run_id = r.id and b.status = 'CONFIRMED)::int AS available_seats
+                r.run_date::text AS run_date , r.total_seats , r.total_seats - (SELECT COUNT(*) from bookings b where b.run_id = r.id and b.status = 'CONFIRMED')::int AS available_seats
                 FROM runs r , trains t 
                 WHERE t.id = r.train_id 
                 AND LOWER(t.source_station) = LOWER($1)
@@ -69,7 +69,7 @@ const getRunDetails = async(req , res) => {
                     r.run_date::text AS run_date,
                     r.total_seats,
                     (SELECT COUNT(*) FROM bookings b
-                     WHERE b.run_id = r.id AND b.status = 'CONFIRMED')::int  AS confirmed_count,
+                     WHERE b.run_id = r.id AND b.status = 'CONFIRMED')::int AS confirmed_count,
                     (SELECT COUNT(*) FROM bookings b
                      WHERE b.run_id = r.id AND b.status = 'WAITLISTED')::int AS waitlist_count
              FROM runs r, trains t

@@ -1,6 +1,11 @@
 import { pool } from "../db.js";
+import dotenv from "dotenv"
+dotenv.config()
 
-const USE_LOCK = true
+const USE_LOCK = process.env.USE_LOCK !== "false"
+const DELAY_MS = Number(process.env.DELAY_MS) || 0
+
+console.log("Booking mode: USE_LOCK =", USE_LOCK, "| DELAY_MS =", DELAY_MS)
 
 class BookingError extends Error {
     constructor(code, message) {
@@ -8,6 +13,9 @@ class BookingError extends Error {
         this.code = code
     }
 }
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve ,ms))
+
 
 const bookSeat = async (userId , runId) => {
 
@@ -41,6 +49,9 @@ const bookSeat = async (userId , runId) => {
         )
 
         const confirmed = countResult.rows[0].confirmed
+
+        if (DELAY_MS > 0) await sleep(DELAY_MS)
+            
         const status = confirmed < run.total_seats ? "CONFIRMED" : "WAITLISTED"
 
         const insertResult = await client.query(

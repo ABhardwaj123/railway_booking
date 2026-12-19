@@ -5,7 +5,7 @@ A train-booking backend where concurrent bookings can't overbook a ride supporte
 30 simultaneous booking requests against a run with 3 seats:
 
 - Without locking-> the run was oversold in 5 of 5 runs when a 50 ms pause was added to the booking logic (10 to 11 confirmed bookings for 3 seats), and in 2 of 5 runs with no pause.
--With a row lock per run-> exactly 3 bookings were confirmed and 27 waitlisted in all 10 locked runs.
+- With a row lock per run-> exactly 3 bookings were confirmed and 27 waitlisted in all 10 locked runs.
 
 
 ## Tech stack 
